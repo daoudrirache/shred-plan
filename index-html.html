@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-Week Shred Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #222222;
+    --accent: #c8f545;
+    --accent2: #f5a623;
+    --text: #f0f0f0;
+    --muted: #666;
+    --red: #ff4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px 0;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1f0a 50%, #0a0a0a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 20px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200,245,69,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 96px);
+    letter-spacing: 2px;
+    line-height: 0.9;
+    color: var(--text);
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* WEEK SELECTOR */
+  .week-nav {
+    display: flex;
+    gap: 8px;
+    padding: 20px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .week-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .week-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .week-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 0 16px 20px;
+    max-width: 868px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .progress-label span:last-child { color: var(--accent); }
+  .progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  /* DAY CARD */
+  .day-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-header:hover { background: var(--surface2); }
+  .day-title-group { display: flex; align-items: center; gap: 14px; }
+  .day-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .day-badge.upper { background: rgba(200,245,69,0.08); color: var(--accent); border-color: rgba(200,245,69,0.2); }
+  .day-badge.lower { background: rgba(245,166,35,0.08); color: var(--accent2); border-color: rgba(245,166,35,0.2); }
+  .day-badge.kb { background: rgba(255,68,68,0.08); color: var(--red); border-color: rgba(255,68,68,0.2); }
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+  .day-meta { font-size: 12px; color: var(--muted); }
+  .day-complete-count { font-size: 12px; color: var(--muted); }
+  .chevron { color: var(--muted); font-size: 12px; transition: transform 0.2s; }
+  .day-section.open .chevron { transform: rotate(180deg); }
+
+  /* EXERCISE TABLE */
+  .exercise-table { display: none; }
+  .day-section.open .exercise-table { display: block; }
+
+  .ex-row {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: start;
+    transition: background 0.15s;
+  }
+  .ex-row:last-child { border-bottom: none; }
+  .ex-row.completed { background: rgba(200,245,69,0.03); }
+  .ex-left { display: flex; gap: 12px; align-items: flex-start; }
+
+  .check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: transparent;
+  }
+  .check-btn:hover { border-color: var(--accent); }
+  .ex-row.completed .check-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+
+  .ex-info { flex: 1; }
+  .ex-name {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 3px;
+    transition: color 0.2s;
+  }
+  .ex-row.completed .ex-name { color: var(--muted); text-decoration: line-through; }
+  .ex-prescribed { font-size: 12px; color: var(--accent); font-weight: 500; letter-spacing: 0.5px; }
+
+  .ex-inputs { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .input-group { display: flex; gap: 6px; align-items: center; }
+  .input-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .ex-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    width: 70px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .ex-input:focus { outline: none; border-color: var(--accent); }
+  .ex-input::placeholder { color: var(--border); }
+
+  .notes-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    width: 140px;
+    transition: border-color 0.2s;
+  }
+  .notes-input:focus { outline: none; border-color: var(--accent); }
+  .notes-input::placeholder { color: var(--border); }
+
+  /* SECTION DIVIDER */
+  .section-label {
+    padding: 10px 20px 6px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* MEAL PLAN */
+  .meal-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-header:hover { background: var(--surface2); }
+  .meal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+  .meal-body { display: none; padding: 20px; }
+  .meal-section.open .meal-body { display: block; }
+  .meal-section.open .chevron { transform: rotate(180deg); }
+
+  .meal-row {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-row:last-child { border-bottom: none; }
+  .meal-time { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+  .meal-desc { font-size: 14px; color: var(--text); }
+  .meal-protein { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* RULES CARD */
+  .rules-card {
+    background: var(--surface);
+    border: 1px solid rgba(200,245,69,0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .rules-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .rule-item:last-child { border-bottom: none; }
+  .rule-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  /* OVERLOAD TABLE */
+  .overload-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .overload-table th {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .overload-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .overload-table tr:last-child td { border-bottom: none; }
+  .overload-table input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    width: 90px;
+    text-align: center;
+  }
+  .overload-table input:focus { outline: none; border-color: var(--accent); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 24px 0 12px;
+  }
+
+  /* SAVE BUTTON */
+  .save-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 8px;
+  }
+  .save-btn:hover { opacity: 0.85; }
+  .save-msg { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; display: none; }
+
+  /* KB COMPLEX SPECIAL */
+  .kb-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .kb-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--red);
+    width: 24px;
+    flex-shrink: 0;
+  }
+  .kb-move { flex: 1; font-size: 14px; font-weight: 500; }
+  .kb-reps { font-size: 12px; color: var(--red); font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .ex-row { grid-template-columns: 1fr; }
+    .ex-inputs { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .meal-row { grid-template-columns: 80px 1fr; }
+    .meal-protein { display: none; }
+    .notes-input { width: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">6-Week Holiday Shred</div>
+  <h1>GET <span>SHREDDED</span><br>PLAN</h1>
+  <div class="hero-sub">Mon · Upper &nbsp;|&nbsp; Wed · Lower &nbsp;|&nbsp; Fri · KB Complex</div>
+</div>
+
+<!-- WEEK SELECTOR -->
+<div class="week-nav">
+  <button class="week-btn active" onclick="setWeek(1)">Week 1</button>
+  <button class="week-btn" onclick="setWeek(2)">Week 2</button>
+  <button class="week-btn" onclick="setWeek(3)">Week 3</button>
+  <button class="week-btn" onclick="setWeek(4)">Week 4</button>
+  <button class="week-btn" onclick="setWeek(5)">Week 5</button>
+  <button class="week-btn" onclick="setWeek(6)">Week 6</button>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <div class="progress-label">
+    <span>WEEKLY PROGRESS</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- MONDAY -->
+  <div class="day-section open" id="monday">
+    <div class="day-header" onclick="toggleDay('monday')">
+      <div class="day-title-group">
+        <div class="day-badge upper">MON</div>
+        <div>
+          <div class="day-name">Upper Body</div>
+          <div class="day-meta">~45 mins · Chest · Back · Arms</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="day-complete-count" id="monday-count">0/9</div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="exercise-table">
+      <div class="section-label">Compounds</div>
+      <!-- exercises injected by JS -->
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+  <div class="day-section" id="wednesday">
+    <div class="day-header" onclick="toggleDay('wednesday')">
+      <div class="day-title-group">
+        <div class="day-badge lower">WED</div>
+        <div>
+          <div class="day-name">Lower Body</div>
+          <div class="day-meta">~45 mins · Legs · Glutes · Calves</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="day-complete-count" id="wednesday-count">0/5</div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="exercise-table"></div>
+  </div>
+
+  <!-- FRIDAY -->
+  <div class="day-section" id="friday">
+    <div class="day-header" onclick="toggleDay('friday')">
+      <div class="day-title-group">
+        <div class="day-badge kb">FRI</div>
+        <div>
+          <div class="day-name">KB Shred Complex</div>
+          <div class="day-meta">~30 mins · Full Body · Conditioning · Abs</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="exercise-table"></div>
+  </div>
+
+  <!-- PROGRESSIVE OVERLOAD TRACKER -->
+  <div class="section-title">Progressive Overload Tracker</div>
+  <div class="meal-section" id="overload-section">
+    <div class="meal-header" onclick="toggleSection('overload-section')">
+      <div class="meal-title">Weight Log — 6 Weeks</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="meal-body">
+      <table class="overload-table">
+        <thead>
+          <tr>
+            <th>Exercise</th>
+            <th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th><th>Wk 5</th><th>Wk 6</th>
+          </tr>
+        </thead>
+        <tbody id="overload-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MEAL PLAN -->
+  <div class="section-title">Meal Plan</div>
+  <div class="meal-section" id="meal-section">
+    <div class="meal-header" onclick="toggleSection('meal-section')">
+      <div class="meal-title">Daily Nutrition Guide</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="meal-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px;letter-spacing:0.5px;">Target: ~2,000–2,200 kcal · 140g+ protein · Halal</div>
+      <div class="meal-row">
+        <div class="meal-time">8:00 AM</div>
+        <div class="meal-desc">Canjeero + 3 eggs (scrambled/fried) + black/green tea no sugar</div>
+        <div class="meal-protein">~22g protein</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">1:00 PM</div>
+        <div class="meal-desc">Quarter chicken (halal shop) + rice — skip extra sauces</div>
+        <div class="meal-protein">~40g protein</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">4:00 PM</div>
+        <div class="meal-desc">Dates + Skyr/Fage 0% yogurt</div>
+        <div class="meal-protein">~15g protein</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">7:00 PM</div>
+        <div class="meal-desc">Chicken suqaar + small baasto — protein first, smaller carb portion</div>
+        <div class="meal-protein">~45g protein</div>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="rules-title" style="margin-bottom:10px;">Fast Food Rules</div>
+        <div class="meal-row" style="grid-template-columns:90px 1fr auto">
+          <div class="meal-time">KFC</div>
+          <div class="meal-desc">2 grilled pieces + corn ✓</div>
+          <div class="meal-protein" style="color:var(--red)">No fries</div>
+        </div>
+        <div class="meal-row" style="grid-template-columns:90px 1fr auto">
+          <div class="meal-time">Chicken Shop</div>
+          <div class="meal-desc">Quarter chicken + rice ✓</div>
+          <div class="meal-protein" style="color:var(--red)">No chips</div>
+        </div>
+        <div class="meal-row" style="grid-template-columns:90px 1fr auto">
+          <div class="meal-time">Kebab</div>
+          <div class="meal-desc">Shish kebab wrap ✓</div>
+          <div class="meal-protein" style="color:var(--red)">No doner+chips</div>
+        </div>
+        <div class="meal-row" style="grid-template-columns:90px 1fr auto;border:none">
+          <div class="meal-time">Subway</div>
+          <div class="meal-desc">Chicken breast footlong, no mayo ✓</div>
+          <div class="meal-protein" style="color:var(--red)">No extras</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="section-title">The Non-Negotiables</div>
+  <div class="rules-card">
+    <div class="rules-title">3 Rules That Matter Most</div>
+    <div class="rule-item"><div class="rule-num">1</div><div>Protein first at every meal — palm-sized portion of chicken, meat, eggs or fish before anything else</div></div>
+    <div class="rule-item"><div class="rule-num">2</div><div>Earn your carbs — rice, pasta, bread on training days. Lighter on rest days</div></div>
+    <div class="rule-item"><div class="rule-num">3</div><div>Zero sugar in shaah for 6 weeks. Sugary tea twice a day = ~400 hidden kcal</div></div>
+  </div>
+
+  <!-- SAVE -->
+  <button class="save-btn" onclick="saveData()">SAVE PROGRESS</button>
+  <div class="save-msg" id="save-msg">✓ Saved to this browser</div>
+
+</div>
+
+<script>
+const EXERCISES = {
+  monday: [
+    { id: 'bench', name: 'Barbell Bench Press', prescribed: '4 sets × 5 reps', section: 'Compounds' },
+    { id: 'ohp', name: 'Overhead Press', prescribed: '3 sets × 8 reps', section: 'Compounds' },
+    { id: 'pullup', name: 'Pull Ups', prescribed: '3 sets × max reps', section: 'Compounds' },
+    { id: 'incline', name: 'Incline DB Press', prescribed: '3 sets × 10 reps', section: 'Accessories' },
+    { id: 'curl', name: 'Barbell Curl', prescribed: '3 sets × 10 reps', section: 'Accessories' },
+    { id: 'tricep', name: 'Tricep Pushdown', prescribed: '3 sets × 12 reps', section: 'Accessories' },
+  ],
+  wednesday: [
+    { id: 'squat', name: 'Barbell Back Squat', prescribed: '4 sets × 5 reps', section: 'Compounds' },
+    { id: 'rdl', name: 'Romanian Deadlift', prescribed: '4 sets × 8 reps', section: 'Compounds' },
+    { id: 'lunge', name: 'Walking Lunges', prescribed: '3 sets × 10 each leg', section: 'Accessories' },
+    { id: 'legcurl', name: 'Leg Curl', prescribed: '3 sets × 12 reps', section: 'Accessories' },
+    { id: 'calf', name: 'Calf Raises', prescribed: '4 sets × 15 reps', section: 'Accessories' },
+  ]
+};
+
+const OVERLOAD_EXERCISES = ['Barbell Bench Press', 'Overhead Press', 'Pull Ups', 'Barbell Back Squat', 'Romanian Deadlift'];
+
+let currentWeek = 1;
+let data = {};
+
+function loadData() {
+  try { data = JSON.parse(localStorage.getItem('shred_plan') || '{}'); } catch(e) { data = {}; }
+}
+
+function saveData() {
+  localStorage.setItem('shred_plan', JSON.stringify(data));
+  const msg = document.getElementById('save-msg');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 2000);
+}
+
+function getKey(day, id, type) {
+  return `w${currentWeek}_${day}_${id}_${type}`;
+}
+
+function buildMonday() {
+  const table = document.querySelector('#monday .exercise-table');
+  table.innerHTML = '';
+  let lastSection = '';
+  EXERCISES.monday.forEach(ex => {
+    if (ex.section !== lastSection) {
+      const div = document.createElement('div');
+      div.className = 'section-label';
+      div.textContent = ex.section;
+      table.appendChild(div);
+      lastSection = ex.section;
+    }
+    table.appendChild(buildExRow('monday', ex));
+  });
+  updateCount('monday');
+}
+
+function buildWednesday() {
+  const table = document.querySelector('#wednesday .exercise-table');
+  table.innerHTML = '';
+  let lastSection = '';
+  EXERCISES.wednesday.forEach(ex => {
+    if (ex.section !== lastSection) {
+      const div = document.createElement('div');
+      div.className = 'section-label';
+      div.textContent = ex.section;
+      table.appendChild(div);
+      lastSection = ex.section;
+    }
+    table.appendChild(buildExRow('wednesday', ex));
+  });
+  updateCount('wednesday');
+}
+
+function buildExRow(day, ex) {
+  const doneKey = getKey(day, ex.id, 'done');
+  const weightKey = getKey(day, ex.id, 'weight');
+  const repsKey = getKey(day, ex.id, 'reps');
+  const noteKey = getKey(day, ex.id, 'note');
+
+  const done = data[doneKey] === true;
+  const row = document.createElement('div');
+  row.className = `ex-row${done ? ' completed' : ''}`;
+  row.id = `row_${day}_${ex.id}`;
+
+  row.innerHTML = `
+    <div class="ex-left">
+      <button class="check-btn" onclick="toggleCheck('${day}','${ex.id}')">${done ? '✓' : ''}</button>
+      <div class="ex-info">
+        <div class="ex-name">${ex.name}</div>
+        <div class="ex-prescribed">${ex.prescribed}</div>
+      </div>
+    </div>
+    <div class="ex-inputs">
+      <div class="input-group">
+        <span class="input-label">kg</span>
+        <input class="ex-input" type="number" placeholder="0" value="${data[weightKey]||''}" onchange="saveField('${weightKey}',this.value)" />
+      </div>
+      <div class="input-group">
+        <span class="input-label">reps</span>
+        <input class="ex-input" type="number" placeholder="0" value="${data[repsKey]||''}" onchange="saveField('${repsKey}',this.value)" />
+      </div>
+      <div class="input-group">
+        <span class="input-label">note</span>
+        <input class="notes-input" type="text" placeholder="notes..." value="${data[noteKey]||''}" onchange="saveField('${noteKey}',this.value)" />
+      </div>
+    </div>
+  `;
+  return row;
+}
+
+function buildFriday() {
+  const weekConfig = [
+    { rounds: '5 rounds', rest: '90s rest', focus: 'Learn the flow — nail form' },
+    { rounds: '6 rounds', rest: '90s rest', focus: 'Build volume' },
+    { rounds: '7 rounds', rest: '75s rest', focus: 'Volume + less rest' },
+    { rounds: '8 rounds', rest: '60s rest', focus: 'Intensity spike' },
+    { rounds: '9 rounds', rest: '60s rest', focus: 'Push threshold' },
+    { rounds: '10 rounds', rest: '45s rest', focus: 'Full send before holiday' },
+  ];
+  const wk = weekConfig[currentWeek - 1];
+  const table = document.querySelector('#friday .exercise-table');
+  table.innerHTML = `
+    <div style="padding:14px 20px;background:rgba(255,68,68,0.06);border-bottom:1px solid var(--border);display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">This Week</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);">${wk.rounds}</div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Rest</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--accent2);">${wk.rest}</div>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Focus</div>
+        <div style="font-size:13px;color:var(--text);">${wk.focus}</div>
+      </div>
+    </div>
+    <div class="section-label">Double KB Complex — No Putting Bells Down Mid-Round</div>
+    <div class="kb-step"><div class="kb-num">1</div><div class="kb-move">Double KB Swing</div><div class="kb-reps">5 reps</div></div>
+    <div class="kb-step"><div class="kb-num">2</div><div class="kb-move">Double KB Clean</div><div class="kb-reps">5 reps</div></div>
+    <div class="kb-step"><div class="kb-num">3</div><div class="kb-move">Double KB Press</div><div class="kb-reps">5 reps</div></div>
+    <div class="kb-step"><div class="kb-num">4</div><div class="kb-move">Double KB Front Squat</div><div class="kb-reps">5 reps</div></div>
+    <div class="kb-step"><div class="kb-num">5</div><div class="kb-move">Double KB Row</div><div class="kb-reps">5 reps</div></div>
+    <div style="padding:12px 20px;background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--muted);letter-spacing:1px;">= 25 reps per round · ${wk.rounds.split(' ')[0]} rounds = ${25 * parseInt(wk.rounds)} total reps</span>
+    </div>
+    <div class="section-label">6-Week Progression</div>
+    ${weekConfig.map((w,i) => `
+      <div class="kb-step" style="${i+1===currentWeek ? 'background:rgba(255,68,68,0.06);' : 'opacity:0.45;'}">
+        <div class="kb-num" style="font-size:14px;color:var(--muted);">W${i+1}</div>
+        <div class="kb-move" style="font-size:13px;">${w.rounds} · ${w.rest}</div>
+        <div class="kb-reps" style="${i+1===currentWeek ? 'color:var(--red);' : 'color:var(--muted);'}">${w.focus}</div>
+      </div>
+    `).join('')}
+    <div style="padding:16px 20px;">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500;">Session Notes — Week ${currentWeek}</div>
+      <textarea style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px;border-radius:6px;resize:vertical;min-height:80px;" placeholder="Rounds completed, KB weight used, how it felt..." onchange="saveField('w${currentWeek}_friday_notes',this.value)">${data[`w${currentWeek}_friday_notes`]||''}</textarea>
+    </div>
+  `;
+}
+
+function buildOverload() {
+  const tbody = document.getElementById('overload-body');
+  tbody.innerHTML = '';
+  OVERLOAD_EXERCISES.forEach(name => {
+    const id = name.replace(/\s+/g,'_').toLowerCase();
+    let cells = `<td style="font-size:13px;font-weight:500;">${name}</td>`;
+    for (let w = 1; w <= 6; w++) {
+      const key = `overload_${id}_w${w}`;
+      cells += `<td><input type="text" value="${data[key]||''}" placeholder="—" onchange="saveField('${key}',this.value)" /></td>`;
+    }
+    const tr = document.createElement('tr');
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+}
+
+function toggleCheck(day, id) {
+  const key = getKey(day, id, 'done');
+  data[key] = !data[key];
+  const row = document.getElementById(`row_${day}_${id}`);
+  const btn = row.querySelector('.check-btn');
+  if (data[key]) {
+    row.classList.add('completed');
+    btn.textContent = '✓';
+  } else {
+    row.classList.remove('completed');
+    btn.textContent = '';
+  }
+  updateCount(day);
+  updateProgress();
+  saveData();
+}
+
+function saveField(key, value) {
+  data[key] = value;
+}
+
+function updateCount(day) {
+  const exes = EXERCISES[day];
+  if (!exes) return;
+  const done = exes.filter(ex => data[getKey(day, ex.id, 'done')]).length;
+  document.getElementById(`${day}-count`).textContent = `${done}/${exes.length}`;
+}
+
+function updateProgress() {
+  const allEx = [...EXERCISES.monday, ...EXERCISES.wednesday];
+  const total = allEx.length;
+  const done = allEx.filter(ex => {
+    const day = EXERCISES.monday.includes(ex) ? 'monday' : 'wednesday';
+    return data[getKey(day, ex.id, 'done')];
+  }).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function toggleDay(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function setWeek(w) {
+  currentWeek = w;
+  document.querySelectorAll('.week-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i + 1 === w);
+  });
+  buildMonday();
+  buildWednesday();
+  buildFriday();
+  buildOverload();
+  updateProgress();
+}
+
+// INIT
+loadData();
+buildMonday();
+buildWednesday();
+buildFriday();
+buildOverload();
+updateProgress();
+</script>
+</body>
+</html>
